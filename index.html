@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GateCraft - Digital Logic Simulator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Gate<span>Craft</span></h1>
+      <p>Digital logic simulator with a feedback-safe tick engine</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>Components</span><strong id="componentCount">0</strong></div>
+      <div class="stat"><span>Wires</span><strong id="wireCount">0</strong></div>
+      <div class="stat"><span>Tick</span><strong id="tickCount">0</strong></div>
+      <div class="stat"><span>Simulation</span><strong id="simStatus">Paused</strong></div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel palette">
+      <h2>Components</h2>
+      <button type="button" data-add="INPUT">Toggle Input</button>
+      <button type="button" data-add="AND">AND Gate</button>
+      <button type="button" data-add="OR">OR Gate</button>
+      <button type="button" data-add="NOT">NOT Gate</button>
+      <button type="button" data-add="XOR">XOR Gate</button>
+      <button type="button" data-add="NAND">NAND Gate</button>
+      <button type="button" data-add="NOR">NOR Gate</button>
+      <button type="button" data-add="CLOCK">Clock</button>
+      <button type="button" data-add="LED">LED Output</button>
+
+      <h2>Presets</h2>
+      <button type="button" id="presetHalfAdder">Load Half Adder</button>
+      <button type="button" id="presetSrLatch">Load SR-Latch</button>
+      <button type="button" id="presetOscillator">Load Oscillator</button>
+
+      <h2>Circuit File</h2>
+      <button type="button" id="exportBtn">Export JSON</button>
+      <button type="button" id="importBtn">Import JSON</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+      <button type="button" id="clearBtn" class="danger">Clear Board</button>
+    </aside>
+
+    <section class="workspace">
+      <div class="controls">
+        <button type="button" id="playBtn" class="primary">Play</button>
+        <button type="button" id="pauseBtn">Pause</button>
+        <button type="button" id="stepBtn">Single Step</button>
+        <label class="speed">Tick Speed
+          <input type="range" id="speedRange" min="1" max="20" value="8">
+          <strong id="speedValue">8 ticks/sec</strong>
+        </label>
+        <button type="button" id="deleteBtn" class="danger">Delete Selected</button>
+      </div>
+
+      <div id="board" class="board" aria-label="Circuit workspace">
+        <svg id="wireLayer" class="wire-layer">
+          <g id="wireGroup"></g>
+          <path id="previewWire" class="preview-wire" hidden></path>
+        </svg>
+      </div>
+
+      <p id="status" class="status">Click a component in the palette to place it. Click an output pin, then an input pin, to draw a wire.</p>
+      <p class="hint">Drag components to move them (they snap to the grid). Click a Toggle Input to switch it.
+         Double-click a component to rename it. Select a component or wire and press Delete to remove it.
+         Your board auto-saves in this browser.</p>
+    </section>
+  </main>
+</body>
+</html>
